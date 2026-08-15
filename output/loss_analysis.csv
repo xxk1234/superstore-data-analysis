@@ -1,0 +1,31 @@
+﻿category,sub_category,discount_range,region,order_count,loss_rate_pct,avg_profit,total_profit
+Office Supplies,Paper,40%以上,North,21,100.0,-16.71,-350.85
+Office Supplies,Envelopes,40%以上,South,35,100.0,-32.42,-1134.83
+Office Supplies,Art,40%以上,North,77,100.0,-24.77,-1907.67
+Office Supplies,Art,40%以上,Central,83,100.0,-29.77,-2471.28
+Furniture,Bookcases,40%以上,Central,39,100.0,-300.24,-11709.2
+Furniture,Furnishings,40%以上,Central,144,100.0,-42.4,-6105.83
+Office Supplies,Binders,40%以上,Africa,146,100.0,-17.65,-2576.2
+Furniture,Bookcases,40%以上,EMEA,76,100.0,-173.42,-13180.1
+Office Supplies,Storage,40%以上,Africa,111,100.0,-76.53,-8494.67
+Office Supplies,Art,40%以上,Africa,144,100.0,-32.78,-4720.08
+Office Supplies,Labels,40%以上,Africa,40,100.0,-8.55,-341.83
+Office Supplies,Supplies,40%以上,Africa,53,100.0,-36.94,-1958.06
+Office Supplies,Fasteners,40%以上,Africa,55,100.0,-12.04,-661.98
+Office Supplies,Paper,40%以上,Central,31,100.0,-21.81,-676.24
+Office Supplies,Storage,40%以上,EMEA,210,100.0,-73.58,-15451.37
+Office Supplies,Supplies,40%以上,EMEA,61,100.0,-31.07,-1895.35
+Office Supplies,Art,40%以上,EMEA,245,100.0,-25.83,-6327.19
+Office Supplies,Binders,40%以上,East,171,100.0,-34.92,-5971.64
+Furniture,Bookcases,40%以上,East,18,100.0,-236.43,-4255.81
+Furniture,Chairs,40%以上,Africa,45,100.0,-211.45,-9515.23
+Furniture,Bookcases,40%以上,West,15,100.0,-259.66,-3894.94
+Office Supplies,Paper,40%以上,Africa,46,100.0,-31.9,-1467.54
+Office Supplies,Binders,40%以上,West,77,100.0,-28.9,-2224.98
+Office Supplies,Binders,40%以上,South,207,100.0,-47.8,-9894.7
+Furniture,Furnishings,40%以上,EMEA,75,100.0,-52.18,-3913.52
+Furniture,Chairs,40%以上,South,84,100.0,-136.17,-11438.58
+Office Supplies,Fasteners,40%以上,EMEA,74,100.0,-8.93,-660.63
+Technology,Machines,40%以上,Africa,49,100.0,-163.64,-8018.2
+Furniture,Chairs,40%以上,EMEA,82,100.0,-173.34,-14213.49
+Office Supplies,Appliances,40%以上,EMEA,52,100.0,-223.19,-11606.11

@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 
 from db_config import engine
-
+from pathlib import Path
 #数据连接
 df = pd.read_sql("SELECT * FROM sales", engine)
 df['order_date'] = pd.to_datetime(df['order_date'])
@@ -77,11 +77,33 @@ print("\n===== 各品类年度同比增长 =====")
 print(cat_year_agg)
 
 # 导出文件
-year_agg.to_csv(r'E:\python\Superstore_Data_Analysis\year_growth_yoy.csv', index=False, encoding='utf-8-sig')
-month_output.to_csv(r'E:\python\Superstore_Data_Analysis\month_growth_mom_yoy.csv', index=False, encoding='utf-8-sig')
-cat_year_agg.to_csv(r'E:\python\Superstore_Data_Analysis\category_year_yoy.csv', index=False, encoding='utf-8-sig')
-print("\n同比环比数据已全部导出")
+# 项目根目录
+BASE_DIR = Path(__file__).resolve().parent.parent
 
+# 结果目录
+RESULT_DIR = BASE_DIR / "results"
+RESULT_DIR.mkdir(exist_ok=True)
+
+# 导出文件
+year_agg.to_csv(
+    RESULT_DIR / "year_growth_yoy.csv",
+    index=False,
+    encoding="utf-8-sig"
+)
+
+month_output.to_csv(
+    RESULT_DIR / "month_growth_mom_yoy.csv",
+    index=False,
+    encoding="utf-8-sig"
+)
+
+cat_year_agg.to_csv(
+    RESULT_DIR / "category_year_yoy.csv",
+    index=False,
+    encoding="utf-8-sig"
+)
+
+print("\n同比环比数据已全部导出到 results/ 文件夹")
 # ==============================
 # 4. 写入 MySQL
 # ==============================

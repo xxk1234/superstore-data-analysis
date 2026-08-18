@@ -1,6 +1,6 @@
 import pandas as pd
 import numpy as np
-
+from pathlib import Path
 from db_config import engine
 
 # 连接数据库
@@ -58,6 +58,20 @@ print(rfm['segment'].value_counts())
 print("\n各分层的平均RFM值：")
 print(rfm.groupby('segment')[['Recency', 'Frequency', 'Monetary']].mean().round(2))
 
+# 项目根目录
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# 结果目录
+RESULT_DIR = BASE_DIR / "results"
+RESULT_DIR.mkdir(exist_ok=True)
+
 # 保存结果
-rfm.to_csv(r'E:\python\Superstore_Data_Analysis\rfm_result.csv', index=False, encoding='utf-8-sig')
-print("\nRFM结果已保存到 rfm_result.csv")
+output_path = RESULT_DIR / "rfm_result.csv"
+
+rfm.to_csv(
+    output_path,
+    index=False,
+    encoding='utf-8-sig'
+)
+
+print(f"\nRFM结果已保存到 {output_path}")

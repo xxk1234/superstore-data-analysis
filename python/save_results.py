@@ -1,5 +1,7 @@
 import pandas as pd
 from db_config import engine
+import numpy as np
+from pathlib import Path
 
 # 10个问题的SQL查询
 queries = {
@@ -111,7 +113,16 @@ queries = {
 }
 
 # 保存到Excel，每个问题一个sheet
-output_path = r'E:\python\Superstore_Data_Analysis\analysis_results.xlsx'
+# 项目根目录
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# 结果目录
+RESULT_DIR = BASE_DIR / "results"
+RESULT_DIR.mkdir(exist_ok=True)
+
+# 输出 Excel 文件
+output_path = RESULT_DIR / "analysis_results.xlsx"
+
 with pd.ExcelWriter(output_path) as writer:
     for sheet_name, sql in queries.items():
         df = pd.read_sql(sql, engine)

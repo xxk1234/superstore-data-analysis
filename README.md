@@ -1,524 +1,282 @@
-# Global Superstore Sales & Profitability Analysis
+# Superstore Sales Analysis
 
-> An end-to-end business analytics project using **Python, MySQL/SQL, RFM and Power BI** to analyze sales performance, profitability, product performance and customer value.
+> End-to-end data analytics portfolio project using Python, MySQL, SQL,
+> RFM customer segmentation, and Power BI.
 
----
+## 📌 Overview
 
-## 1. Project Overview
+This project analyzes the Superstore sales dataset from an end-to-end
+business analytics perspective.
 
-This project analyzes the Global Superstore transaction dataset through a complete data-analysis workflow:
+The workflow covers:
 
-**Raw Data → Python Data Cleaning → MySQL → SQL Business Analysis → RFM Customer Segmentation → Power BI Dashboard**
+**Data Exploration → Data Cleaning → MySQL → SQL Business Analysis → RFM
+Segmentation → Power BI Visualization**
 
-The project contains:
+The goal is not only to describe sales performance, but also to identify
+profitability drivers, loss-making areas, customer value segments, and
+potential business actions.
 
-- **51,290 transaction records**
-- **21 original fields**
-- **26 fields after Python feature engineering**
-- **795 customers** in the RFM analysis
-- **10 core SQL business questions**
-- **3-page Power BI interactive dashboard**
+### Project Highlights
 
-The analysis focuses on four major business dimensions:
+-   **51,290** sales records analyzed
+-   **795** customers analyzed with RFM segmentation
+-   **10** core SQL business questions
+-   **3-page** Power BI dashboard
+-   Python-based data cleaning and analysis
+-   MySQL database integration
+-   SQL-based sales, growth, profitability, and loss analysis
+-   RFM customer segmentation
 
-1. **Sales & Growth**
-2. **Product & Profitability**
-3. **Customer Value & RFM**
-4. **Loss Diagnosis & Operational Performance**
+------------------------------------------------------------------------
 
----
+# 📊 Power BI Dashboard
 
-## 2. Business Objectives
+The dashboard contains three pages designed for different business
+analysis needs.
 
-The project is designed to answer the following business questions:
+## 1. Executive Overview
 
-1. How do annual sales, profit and profit margin change over time?
-2. Which product categories generate the most sales and profit?
-3. Which products have relatively high sales but weak or negative profitability?
-4. Which regions have high sales but comparatively low profit margins?
-5. How does discount level relate to profitability?
-6. Which customers contribute the most profit?
-7. Which products generate the largest losses?
-8. How do shipping mode and order priority relate to shipping time, shipping cost and profitability?
-9. What are the monthly sales and profit trends?
-10. Which market-region combinations have the highest loss rates?
+Provides a high-level view of overall business performance, including:
 
-The project further extends the analysis with:
+-   Sales
+-   Profit
+-   Profit Margin
+-   Average Discount
+-   Sales & Profit by Year
+-   Sales by Category
+-   Sales by Region
 
-- Annual YoY growth
-- Monthly MoM and YoY growth
-- Category-level YoY growth
-- RFM customer segmentation
-- Cross-dimensional loss diagnosis
+![Executive Overview](images/dashboard_overview.png)
 
----
+## 2. Product & Profitability Analysis
 
-## 3. Dataset
+Focuses on product-level performance and profitability:
 
-The project uses the **Superstore Orders** dataset included in the repository.
+-   Sales and Profit by Sub-category
+-   Discount vs. Profit Margin
+-   Top 10 Products by Profit
+-   Bottom 10 Products by Profit
+-   Product profitability comparison
 
-### Original dataset
+![Product & Profitability
+Analysis](images/dashboard_product_profitability.png)
 
-- Records: **51,290**
-- Fields: **21**
+## 3. Customer & RFM Analysis
 
-Main fields include:
+Focuses on customer value and segmentation:
 
-| Field | Description |
-|---|---|
-| `order_id` | Order identifier |
-| `order_date` | Order date |
-| `ship_date` | Ship date |
-| `ship_mode` | Shipping method |
-| `customer_name` | Customer |
-| `segment` | Customer segment |
-| `state` | State / province |
-| `country` | Country |
-| `market` | Market |
-| `region` | Region |
-| `product_id` | Product identifier |
-| `category` | Product category |
-| `sub_category` | Product sub-category |
-| `product_name` | Product name |
-| `sales` | Sales amount |
-| `quantity` | Quantity |
-| `discount` | Discount |
-| `profit` | Profit |
-| `shipping_cost` | Shipping cost |
-| `order_priority` | Order priority |
-| `year` | Order year |
+-   Total Customers
+-   Customer Segments
+-   Customer Distribution
+-   High-Value Customers
+-   At-Risk Customers
+-   Churned Customers
+-   Customer profitability analysis
 
----
+![Customer & RFM Analysis](images/dashboard_rfm.png)
 
-## 4. Data Cleaning with Python
+------------------------------------------------------------------------
 
-Python/Pandas was used to inspect and clean the raw transaction data.
+# 🎯 Business Questions
 
-### Main cleaning steps
+The project addresses several practical business questions:
 
-- Read the raw CSV using the required encoding.
-- Converted `sales` from formatted text to numeric values by removing thousands separators.
-- Converted `order_date` and `ship_date` to datetime.
-- Checked missing values.
-- Checked duplicated rows.
-- Checked abnormal values in sales, quantity, discount and profit.
-- Calculated shipping duration.
-- Calculated profit margin.
-- Extracted order month and quarter.
-- Created a `year_month` field for monthly analysis.
+1.  How did sales and profit change over time?
+2.  Which categories and sub-categories generate the most sales and
+    profit?
+3.  Which products contribute the most and least profit?
+4.  How does discount level relate to profitability?
+5.  Which regions and product combinations have high loss rates?
+6.  Which customers are the most valuable?
+7.  Which customers may be at risk of churn?
+8.  How can customer segments support targeted marketing strategies?
 
-### Feature engineering
+------------------------------------------------------------------------
 
-The cleaned dataset adds the following analytical fields:
+# 🔍 Key Business Insights
 
-- `shipping_days`
-- `profit_margin`
-- `order_month`
-- `order_quarter`
-- `year_month`
+## 1. Sales and Profit Growth
 
-The cleaned dataset contains **51,290 records and 26 fields**.
+Sales and profit both increased substantially from 2011 to 2014.
 
-### Data-quality handling
+  Year       Sales    Profit
+  ------ --------- ---------
+  2011     \$2.26M   \$0.25M
+  2012     \$2.68M   \$0.31M
+  2013     \$3.41M   \$0.41M
+  2014     \$4.30M   \$0.50M
 
-The raw data contains one transaction with zero sales and negative profit. The record was retained because it is a complete transaction record. Its profit margin is treated as undefined when sales are zero.
+The strongest year-over-year growth occurred in 2013:
 
----
+-   Sales YoY growth: **27.20%**
+-   Profit YoY growth: **32.89%**
 
-## 5. MySQL Database & Data Import
+This indicates that the business expanded sales while also increasing
+absolute profit during the analyzed period.
 
-The cleaned CSV is loaded into MySQL and stored in the `sales` table.
+------------------------------------------------------------------------
 
-The project also creates analysis tables for:
+## 2. Category Profitability
 
-- `year_growth_yoy`
-- `month_growth_mom_yoy`
-- `category_year_yoy`
-- `rfm_customers`
-- `loss_analysis`
+Technology generated the strongest overall profitability among the three
+major categories.
 
-Python uses SQLAlchemy/PyMySQL to connect Python analysis scripts with the MySQL database.
+  Category              Sales    Profit   Profit Margin
+  ----------------- --------- --------- ---------------
+  Technology          \$4.74M   \$0.66M          13.99%
+  Furniture           \$4.11M   \$0.29M           6.98%
+  Office Supplies     \$3.79M   \$0.52M          13.72%
 
-### Database workflow
+Furniture generated substantial sales but had a significantly lower
+profit margin than Technology and Office Supplies.
 
-```text
-SuperStore_Orders_Cleaned.csv
-            ↓
-        MySQL
-            ↓
-       sales table
-            ↓
-     SQL business analysis
-            ↓
-Power BI / CSV / Excel outputs
+### Business implication
+
+Furniture is a potential profitability improvement area. Further
+investigation should focus on:
+
+-   Discount levels
+-   Product-level profitability
+-   Sub-category performance
+-   Regional differences
+
+------------------------------------------------------------------------
+
+## 3. Discount and Profitability
+
+The analysis shows a strong association between higher discount levels
+and lower profitability in this dataset.
+
+  Discount Range     Profit Margin
+  ---------------- ---------------
+  0%                        26.48%
+  1%--20%                   15.21%
+  21%--40%                 -20.01%
+  40%+                     -86.97%
+
+The sharp decline in profit margin at higher discount levels indicates a
+potential profitability risk from aggressive discounting.
+
+### Business implication
+
+Discount strategies should be evaluated based on profitability rather
+than sales volume alone.
+
+Potential actions:
+
+-   Set discount thresholds by product category
+-   Monitor heavily discounted products
+-   Evaluate promotion-level profitability
+-   Avoid excessive discounting on already low-margin products
+
+> Note: This result shows an association in the analyzed dataset and
+> should not be interpreted as proof that discounts alone cause losses.
+
+------------------------------------------------------------------------
+
+## 4. Regional Loss Analysis
+
+The project analyzes loss rates across region, category, sub-category,
+and discount ranges.
+
+One particularly high-loss regional combination identified in the
+analysis was Southeast Asia:
+
+-   Orders: **3,129**
+-   Loss-making orders: **1,668**
+-   Loss rate: **53.31%**
+
+### Business implication
+
+High-loss regions should be investigated further using:
+
+-   Product mix
+-   Discount policy
+-   Sub-category performance
+-   Pricing
+-   Shipping and operating costs
+
+------------------------------------------------------------------------
+
+# 👥 RFM Customer Segmentation
+
+RFM analysis was used to evaluate customer value from three dimensions:
+
+-   **Recency** --- how recently a customer purchased
+-   **Frequency** --- how frequently a customer purchased
+-   **Monetary** --- how much a customer spent
+
+The analysis covers **795 customers** and divides them into six customer
+segments.
+
+Key segments include:
+
+-   High-Value Customers
+-   At-Risk High-Value Customers
+-   Churned Customers
+-   Developing Customers
+
+### Potential Business Strategies
+
+  Customer Segment               Potential Strategy
+  ------------------------------ ---------------------------------
+  High-Value Customers           Retention and loyalty programs
+  At-Risk High-Value Customers   Targeted reactivation campaigns
+  Developing Customers           Cross-selling and upselling
+  Churned Customers              Win-back campaigns
+
+RFM allows the business to move beyond overall customer averages and
+prioritize customers based on their value and engagement.
+
+------------------------------------------------------------------------
+
+# 🛠️ Technical Workflow
+
+``` text
+Raw Superstore Dataset
+        │
+        ▼
+Python Data Exploration
+        │
+        ▼
+Python Data Cleaning
+        │
+        ▼
+MySQL Database
+        │
+        ├──────────────► SQL Business Analysis
+        │
+        ├──────────────► RFM Customer Segmentation
+        │
+        └──────────────► Growth & Profitability Analysis
+                                │
+                                ▼
+                         Analysis Results
+                                │
+                                ▼
+                         Power BI Dashboard
 ```
 
-> **Security:** database credentials in the Python scripts are local-development credentials. Before publishing the repository, replace hard-coded credentials with environment variables or a local configuration file excluded by `.gitignore`.
+------------------------------------------------------------------------
 
----
+# 💻 Technologies
 
-## 6. SQL Business Analysis
+  Technology     Purpose
+  -------------- ----------------------------------------------------------
+  Python         Data exploration, cleaning, transformation, and analysis
+  Pandas         Data manipulation and RFM analysis
+  MySQL          Database storage and analytical queries
+  SQL            Business analysis and aggregation
+  Power BI       Interactive dashboard and visualization
+  Git / GitHub   Version control and project documentation
 
-The project contains **10 core SQL analysis questions**. The results are stored in `analysis_results.xlsx`, with one worksheet for each question.
+------------------------------------------------------------------------
 
-### Q1 — Annual Growth
+# 📁 Project Structure
 
-Calculates:
-
-- Total sales
-- Total profit
-- Profit margin
-- Annual performance
-
-### Q2 — Category Profitability
-
-Compares:
-
-- Sales
-- Profit
-- Profit margin
-
-across Technology, Office Supplies and Furniture.
-
-### Q3 — High-Sales / Low-Profit Products
-
-Identifies products with:
-
-- Total sales above 10,000
-- Relatively weak profit margins
-
-This helps locate products that generate revenue but fail to generate corresponding profit.
-
-### Q4 — Regional High-Sales / Low-Profit Analysis
-
-Compares sales and profitability across region-market combinations.
-
-### Q5 — Discount & Profitability
-
-Groups transactions into:
-
-- `0%`
-- `1%-20%`
-- `21%-40%`
-- `40%以上`
-
-and compares sales, profit and average profit margin.
-
-### Q6 — Customer Profit Contribution
-
-Ranks customers according to:
-
-- Order count
-- Total sales
-- Total profit
-
-### Q7 — Loss-Making Products
-
-Identifies products with negative total profit and ranks them by total loss.
-
-### Q8 — Shipping Performance
-
-Analyzes:
-
-- Shipping mode
-- Order priority
-- Order count
-- Average shipping days
-- Average shipping cost
-- Sales
-- Profit
-- Profit margin
-
-### Q9 — Monthly Trend
-
-Calculates monthly sales and profit from 2011 to 2014.
-
-### Q10 — Regional Loss Rate
-
-Calculates:
-
-- Total orders
-- Loss orders
-- Loss rate
-- Total profit
-
-for each market-region combination.
-
----
-
-## 7. Growth Analysis
-
-The project performs both annual and monthly growth analysis.
-
-### Annual YoY
-
-| Year | Sales | Profit | Profit Margin | Sales YoY | Profit YoY |
-|---|---:|---:|---:|---:|---:|
-| 2011 | 2.26M | 0.25M | 11.02% | — | — |
-| 2012 | 2.68M | 0.31M | 11.48% | 18.50% | 23.49% |
-| 2013 | 3.41M | 0.41M | 11.99% | 27.20% | 32.89% |
-| 2014 | 4.30M | 0.50M | 11.72% | 26.25% | 23.41% |
-
-The data shows sustained growth from 2011 to 2014.
-
-### Monthly Growth
-
-The project calculates:
-
-- Sales MoM
-- Profit MoM
-- Sales YoY by month
-- Profit YoY by month
-
-The resulting table contains **48 monthly observations**.
-
-### Category YoY
-
-Category-level growth is also calculated for:
-
-- Furniture
-- Office Supplies
-- Technology
-
-with both sales YoY and profit YoY.
-
----
-
-## 8. Product & Profitability Findings
-
-### Category performance
-
-| Category | Sales | Profit | Profit Margin |
-|---|---:|---:|---:|
-| Technology | 4.74M | 0.66M | 13.99% |
-| Office Supplies | 3.79M | 0.52M | 13.69% |
-| Furniture | 4.11M | 0.29M | 6.98% |
-
-**Technology** has the highest sales and profit among the three categories.
-
-**Furniture** has a noticeably lower profit margin despite substantial sales, making it an important area for further profitability analysis.
-
-### High-sales / low-profit products
-
-The SQL analysis identifies products with sales above 10,000 but weak profitability.
-
-Examples include:
-
-- Cubify CubeX 3D Printer Double Head Print
-- Bevis Computer Table, Fully Assembled
-- Lexmark MX611dhe Monochrome Laser Printer
-- Motorola Smart Phone, Cordless
-
-The Cubify CubeX 3D Printer Double Head Print has total sales of **11,100** but total profit of **-8,879.97**, corresponding to a **-80.00% profit margin**.
-
----
-
-## 9. Discount & Profitability Findings
-
-The discount analysis shows a clear profitability difference across discount levels:
-
-| Discount Range | Sales | Profit | Average Margin |
-|---|---:|---:|---:|
-| 0% | 6.99M | 1.77M | 26.48% |
-| 1%-20% | 3.72M | 0.51M | 15.21% |
-| 21%-40% | 1.08M | -0.19M | -20.01% |
-| 40%+ | 0.85M | -0.63M | -86.97% |
-
-In this dataset, higher discount ranges are associated with substantially weaker profitability.
-
-The result suggests that discount policy is an important profitability-control variable and should be analyzed together with product and regional characteristics.
-
----
-
-## 10. Regional Performance & Loss Diagnosis
-
-### Regional profitability
-
-Among the analyzed region-market combinations:
-
-- Central / EU: **1.72M sales**, **12.53% margin**
-- Oceania / APAC: **1.10M sales**, **11.06% margin**
-- Southeast Asia / APAC: **0.88M sales**, **2.02% margin**
-- North Asia / APAC: **0.85M sales**, **19.52% margin**
-
-Southeast Asia is notable because it combines relatively high sales with a much lower profit margin.
-
-### Loss rate
-
-The highest loss rate is observed in:
-
-**APAC — Southeast Asia: 53.31%**
-
-It has:
-
-- 3,129 orders
-- 1,668 loss orders
-- 53.31% loss rate
-- 17,852.33 total profit
-
-The analysis therefore highlights Southeast Asia as a region requiring additional investigation into pricing, discounting and product mix.
-
----
-
-## 11. RFM Customer Segmentation
-
-RFM analysis is performed at the customer level.
-
-### R — Recency
-
-Number of days since the customer's most recent purchase.
-
-The reference date is defined as:
-
-**maximum order date + 1 day**
-
-### F — Frequency
-
-Number of distinct orders placed by the customer.
-
-### M — Monetary
-
-Total sales generated by the customer.
-
-Each dimension is scored from **1 to 5**.
-
-- Recency: smaller is better
-- Frequency: larger is better
-- Monetary: larger is better
-
-The three scores are combined into `RFM_total`.
-
-### Customer segments
-
-The analysis contains **795 customers**:
-
-| Segment | Customers | Share |
-|---|---:|---:|
-| Developing Customers | 208 | 26.16% |
-| General Customers | 180 | 22.64% |
-| Churned Customers | 134 | 16.86% |
-| New Customers | 115 | 14.47% |
-| High-Value Customers | 93 | 11.70% |
-| At-Risk High-Value Customers | 65 | 8.18% |
-
-This segmentation is used in Power BI to compare customer sales, profitability and customer value.
-
----
-
-## 12. Power BI Dashboard
-
-The final Power BI dashboard contains **three pages**.
-
----
-
-### Page 1 — Executive Overview
-
-**Executive Overview | Sales, Profitability & Growth**
-
-KPI cards:
-
-- Total Sales
-- Total Profit
-- Total Orders
-- Total Quantity
-- Profit Margin
-- Average Discount
-
-Main visuals:
-
-- Annual Sales & Profit Trend
-- Sales & Profit Analysis by Category
-- Sales vs. Profit Margin by Region
-
-Slicers:
-
-- Year
-- Region
-- Category
-- Segment
-
-**Purpose:** provide a high-level view of business performance, growth, category structure and regional profitability.
-
----
-
-### Page 2 — Product & Profitability Analysis
-
-**Product Mix | Profitability | Discount Diagnosis**
-
-KPI cards:
-
-- Total Sales
-- Total Profit
-- Profit Margin
-- Average Discount
-
-Main visuals:
-
-- Sales & Profit by Sub-Category
-- Discount vs. Profit Margin
-- Top 10 Products by Profit
-- Bottom 10 Products by Profit
-
-Slicers:
-
-- Year
-- Region
-- Category
-
-**Purpose:** identify profitable products, loss-making products, sub-category differences and discount-related profitability problems.
-
----
-
-### Page 3 — Customer & RFM Analysis
-
-**Customer Value | Segmentation | Profitability**
-
-KPI cards:
-
-- Total Customers
-- Total Sales
-- Average Customer Value
-- Customer Profit Margin
-
-Main visuals:
-
-- Customer Segment Distribution
-- Sales & Profit by Customer Segment
-- At-Risk High-Value Customers
-- Customer Sales vs. Profit
-
-Slicers:
-
-- Year
-- RFM Segment
-- Region
-
-**Purpose:** understand customer value distribution and identify valuable, developing, churned and at-risk customer groups.
-
----
-
-## 13. Technology Stack
-
-| Technology | Usage |
-|---|---|
-| Python | Data exploration, cleaning and feature engineering |
-| Pandas | Data manipulation and aggregation |
-| NumPy | Numerical processing |
-| MySQL | Data storage and SQL analysis |
-| SQL | Business analysis and aggregation |
-| SQLAlchemy | Python-MySQL connection |
-| PyMySQL | MySQL driver |
-| Power BI | Interactive dashboard and visualization |
-| Excel | SQL analysis result consolidation |
-
----
-
-## 14. Project Structure
-
-```text
+``` text
 Superstore_Data_Analysis/
-│
-├── README.md
 │
 ├── data/
 │   ├── SuperStore_Orders.csv
@@ -527,6 +285,7 @@ Superstore_Data_Analysis/
 ├── python/
 │   ├── 01_data_exploration.py
 │   ├── 02_data_cleaning.py
+│   ├── db_config.py
 │   ├── export_results.py
 │   ├── growth_analysis.py
 │   ├── rfm_analysis.py
@@ -541,150 +300,200 @@ Superstore_Data_Analysis/
 │   ├── superstore_rfm_customers.sql
 │   └── superstore_loss_analysis.sql
 │
-├── analysis_results.xlsx
-├── year_growth_yoy.csv
-├── month_growth_mom_yoy.csv
-├── category_year_yoy.csv
-├── rfm_result.csv
-├── loss_analysis.csv
+├── results/
+│   ├── analysis_results.xlsx
+│   ├── category_year_yoy.csv
+│   ├── loss_analysis.csv
+│   ├── month_growth_mom_yoy.csv
+│   ├── rfm_result.csv
+│   └── year_growth_yoy.csv
 │
-└── powerbi/
-    └── Superstore_Dashboard.pbix
+├── powerbi/
+│   └── Superstore_Dashboard.pbix
+│
+├── images/
+│   ├── dashboard_overview.png
+│   ├── dashboard_product_profitability.png
+│   └── dashboard_rfm.png
+│
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
----
+------------------------------------------------------------------------
 
-## 15. Reproduction Workflow
+# 🚀 How to Run
 
-### Step 1 — Prepare the environment
+## 1. Clone the repository
 
-Install the required Python packages:
-
-```bash
-pip install pandas numpy sqlalchemy pymysql openpyxl
+``` bash
+git clone https://github.com/xxk1234/superstore-data-analysis.git
+cd superstore-data-analysis
 ```
 
-### Step 2 — Clean the data
+## 2. Create a virtual environment
 
-Run:
-
-```bash
-python python/02_data_cleaning.py
+``` bash
+python -m venv .venv
 ```
 
-This creates:
+On Windows PowerShell:
 
-```text
-data/SuperStore_Orders_Cleaned.csv
+``` powershell
+.\.venv\Scripts\Activate.ps1
 ```
 
-### Step 3 — Load the cleaned data into MySQL
+## 3. Install dependencies
 
-Run the database import script after configuring the local MySQL connection:
-
-```bash
-python python/export_results.py
+``` bash
+pip install pandas sqlalchemy pymysql openpyxl
 ```
 
-The cleaned data is loaded into the `sales` table.
+## 4. Configure the database
 
-### Step 4 — Run SQL analysis
+Create a local `.env` file based on:
 
-The SQL files in `sql/` contain the corresponding MySQL analysis tables and results.
-
-### Step 5 — Run RFM analysis
-
-```bash
-python python/rfm_analysis.py
+``` text
+.env.example
 ```
 
-This creates:
+The `.env` file is intentionally excluded from GitHub so database
+credentials are not exposed.
 
-```text
-rfm_result.csv
+## 5. Run the analysis scripts
+
+The main analysis workflow is:
+
+``` text
+01_data_exploration.py
+        ↓
+02_data_cleaning.py
+        ↓
+save_results.py
+        ↓
+growth_analysis.py
+        ↓
+rfm_analysis.py
+        ↓
+step2_rfm_and_loss.py
+        ↓
+export_results.py
 ```
 
-### Step 6 — Run loss analysis
+The generated results are stored in the `results/` directory.
 
-```bash
-python python/step2_rfm_and_loss.py
-```
+------------------------------------------------------------------------
 
-This creates:
+# 📈 Analysis Outputs
 
-```text
-loss_analysis.csv
-```
+The project generates reusable analytical outputs:
 
-### Step 7 — Run growth analysis
+  File                         Description
+  ---------------------------- ---------------------------------------
+  `analysis_results.xlsx`      Consolidated SQL analysis results
+  `year_growth_yoy.csv`        Annual sales and profit YoY analysis
+  `month_growth_mom_yoy.csv`   Monthly MoM and YoY analysis
+  `category_year_yoy.csv`      Category-level annual growth analysis
+  `rfm_result.csv`             Customer-level RFM results
+  `loss_analysis.csv`          Loss-rate and profitability analysis
 
-```bash
-python python/growth_analysis.py
-```
+------------------------------------------------------------------------
 
-This creates:
+# 📊 Main Analytical Areas
 
-```text
-year_growth_yoy.csv
-month_growth_mom_yoy.csv
-category_year_yoy.csv
-```
+### Sales Growth
 
-### Step 8 — Export the ten SQL analysis results
+-   Year-over-year sales growth
+-   Year-over-year profit growth
+-   Month-over-month changes
+-   Monthly sales trends
+-   Category-level annual performance
 
-```bash
-python python/save_results.py
-```
+### Profitability
 
-This creates:
+-   Category profitability
+-   Sub-category profitability
+-   Product-level profit
+-   Discount levels
+-   Profit margins
+-   Regional loss rates
 
-```text
-analysis_results.xlsx
-```
+### Customer Analytics
 
-### Step 9 — Open Power BI
+-   RFM scoring
+-   Customer segmentation
+-   High-value customer identification
+-   At-risk customer identification
+-   Churned customer identification
 
-Open:
+------------------------------------------------------------------------
 
-```text
-powerbi/Superstore_Dashboard.pbix
-```
+# 💡 Business Recommendations
 
-Refresh the data and review the three dashboard pages.
+Based on the analysis, several areas can be considered for further
+optimization:
 
----
+### 1. Control excessive discounting
 
-## 16. Resume Project Description
+Higher discount levels are associated with substantially lower profit
+margins in the analyzed data.
 
-### Global Superstore Sales & Profitability Analysis | Python, SQL, Power BI
+### 2. Improve Furniture profitability
 
-- Cleaned and transformed **51,290 transaction records** using Python/Pandas, including sales type conversion, date processing, shipping-time calculation and profitability feature engineering.
-- Built a MySQL-based analytical workflow and completed **10 business-oriented SQL analyses** covering sales growth, category profitability, product performance, discount impact, customer contribution, shipping performance and regional loss rates.
-- Developed an **RFM customer segmentation model for 795 customers**, classifying customers into six value/behavior segments including High-Value and At-Risk High-Value Customers.
-- Built a **3-page Power BI dashboard** covering executive performance, product profitability and customer/RFM analysis with KPI cards, trend charts, comparison charts and interactive slicers.
-- Identified key profitability issues, including the strong negative relationship between high discount ranges and average profit margin, as well as regional and product-level loss drivers.
+Furniture has significant sales volume but a relatively low profit
+margin compared with the other major categories.
 
----
+### 3. Investigate regional loss drivers
 
-## 17. GitHub Publishing Notes
+High-loss regions should be further analyzed by product mix, discount,
+pricing, and operating costs.
 
-Before publishing this repository:
+### 4. Use customer segmentation for targeted marketing
 
-1. **Do not upload database passwords.**
-2. Replace hard-coded MySQL credentials in Python scripts with environment variables.
-3. Add `.venv/`, `.idea/`, local configuration files and credential files to `.gitignore`.
-4. The current project archive contains a directory named ` powerbi` with a leading space. Rename it to `powerbi`.
-5. The current project already contains SQL files, so keep the `sql/` directory in the GitHub repository.
-6. Rename the current `README` file to `README.md`.
-7. Consider adding screenshots of the three Power BI pages under an `images/` directory.
-8. Check the dataset's redistribution terms before publishing the raw CSV publicly.
+RFM segmentation can support retention, reactivation, cross-selling, and
+win-back strategies.
 
----
+------------------------------------------------------------------------
 
-## 18. Project Outcome
+# ⚠️ Limitations
 
-This project demonstrates an end-to-end data-analysis workflow rather than a single visualization task:
+This project is based on the available Superstore dataset and is
+intended as a portfolio data analytics project.
 
-**Data Cleaning → Database Construction → SQL Analysis → Customer Segmentation → Business Diagnosis → Power BI Visualization**
+The analysis identifies patterns and associations but does not establish
+causal relationships.
 
-The final output combines technical data-processing skills with business-oriented analysis and dashboard communication.
+For example, the relationship between discount and profitability should
+not automatically be interpreted as proof that discounts directly cause
+losses. Further analysis would be required to control for product,
+region, order characteristics, and other factors.
+
+------------------------------------------------------------------------
+
+# 🔮 Future Improvements
+
+Potential extensions include:
+
+-   Statistical testing of discount-profit relationships
+-   Customer Lifetime Value (CLV) analysis
+-   Cohort analysis
+-   Automated ETL pipelines
+-   Direct Power BI database connection
+-   Scheduled data refresh
+-   Customer churn prediction
+-   Sales forecasting
+
+------------------------------------------------------------------------
+
+# 👤 Project Purpose
+
+This project was developed as a portfolio project to demonstrate an
+end-to-end data analytics workflow:
+
+**Data Cleaning → Database Management → SQL Analysis → Customer
+Segmentation → Business Insights → Data Visualization**
+
+The focus is on combining technical data analysis skills with
+business-oriented problem solving and communicating analytical findings
+through an interactive dashboard.
